@@ -10,10 +10,11 @@ with open("weather.csv", newline="", encoding="utf-8") as f:
         csv.DictReader(f),
     )
 
-query = """
-SELECT date, city, high_c
+ query = """
+SELECT city, AVG(high_c) AS avg_high
 FROM weather
-ORDER BY date DESC, high_c DESC
+GROUP BY city
+ORDER BY avg_high DESC
 """
 
 for row in db.execute(query):
