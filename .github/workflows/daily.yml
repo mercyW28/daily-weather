@@ -17,5 +17,4 @@ jobs:
           git add weather.csv
           git diff --cached --quiet || git commit -m "Add daily weather"
           git push
-          - run: python3 analyse.py
-      
+      - run: python3 analyse.py
