@@ -10,7 +10,7 @@ with open("weather.csv", newline="", encoding="utf-8") as f:
         csv.DictReader(f),
     )
 
- query = """
+query = """
 SELECT city, AVG(high_c) AS avg_high
 FROM weather
 GROUP BY city
